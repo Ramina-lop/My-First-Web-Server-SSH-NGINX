@@ -59,3 +59,4 @@ In this assignment, I configured an Ubuntu Server virtual machine in Oracle Virt
 
 ### 3. Website in Browser
 ![Website Preview](screenshot-3-website.png)
+visite site: https://ramina-lop.github.io/My-First-Web-Server-SSH-NGINX/
