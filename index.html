@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramina’s Headache — My personal card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ice-bg-top: #c7e1f7;
+      --ice-bg-mid: #8cb8de;
+      --ice-bg-bot: #6288b5;
+      --border-steel: #92aec9;
+      --text-main: #53677a;
+      --text-accent: #6889ab;
+      --pill-shadow: 0 3px 6px rgba(82, 114, 148, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.35) 0%, transparent 40%),
+        linear-gradient(180deg, var(--ice-bg-top) 0%, var(--ice-bg-mid) 52%, var(--ice-bg-bot) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 36px 14px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(244, 249, 255, 0.92);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(42, 70, 105, 0.35), inset 0 0 12px #ffffff;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .hero-banner {
+      position: relative;
+      height: 148px;
+      border-radius: 12px 12px 4px 4px;
+      border: 1px solid #b8d2ea;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 45%, rgba(126,173,217,0.45) 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 38px, transparent 38px, transparent 76px),
+        linear-gradient(160deg, #e7f3fc 0%, #99c3e8 55%, #5c8ec2 100%);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -20px;
+      right: -15px;
+      width: 260px;
+      height: 190px;
+      background:
+        linear-gradient(35deg, transparent 40%, rgba(255,255,255,0.85) 41%, rgba(168,206,240,0.4) 60%, transparent 61%),
+        linear-gradient(125deg, transparent 35%, rgba(103,146,194,0.45) 36%, rgba(255,255,255,0.8) 55%, transparent 56%),
+        linear-gradient(75deg, transparent 48%, rgba(255,255,255,0.9) 49%, rgba(145,187,227,0.5) 72%, transparent 73%);
+      pointer-events: none;
+    }
+
+    .site-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #6d8fb3;
+      text-shadow: 0 2px 0 #ffffff, 0 0 10px rgba(255, 255, 255, 0.9);
+      z-index: 1;
+    }
+
+    .banner-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(56, 89, 128, 0.75);
+      z-index: 1;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 175px;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .aqua-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      border-radius: 999px;
+      border: 1.5px solid #7d9ec0;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeaf8 48%, #a9c7e4 52%, #e3effb 100%);
+      box-shadow: var(--pill-shadow), inset 0 1px 1px #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 2px #47688a, 0 0 4px #47688a;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .aqua-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .player-box {
+      background: #ffffff;
+      border: 1px solid #a8c2dc;
+      border-radius: 6px;
+      padding: 4px 8px;
+      text-align: center;
+      box-shadow: inset 0 1px 3px rgba(114, 147, 181, 0.2);
+    }
+
+    .player-song {
+      font-size: 10px;
+      color: #5b7896;
+      border-bottom: 1px solid #d4e3f2;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      font-size: 10px;
+      color: #5b7896;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .ctrl-btn:hover {
+      color: #2f547a;
+    }
+
+    .tech-bar {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #d7e7f7 0%, #f4f9ff 65%, #e5f0fb 100%);
+      border: 1px solid #c3d9ee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tech-decor {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tech-pill-graphic {
+      width: 110px;
+      height: 12px;
+      background: linear-gradient(90deg, #9ebce0, #c9def2);
+      clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+      opacity: 0.75;
+    }
+
+    .page-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #718fad;
+    }
+
+    .bars {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .bars span {
+      width: 3px;
+      height: 13px;
+      background: linear-gradient(180deg, #89abcd, #c6dcf0);
+      border-radius: 1px;
+    }
+
+    .inner-frame {
+      margin-top: 10px;
+      border: 1.5px solid #b5cde3;
+      border-radius: 12px;
+      padding: 14px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #f8fbff 0px,
+          #f8fbff 5px,
+          #edf5fc 5px,
+          #edf5fc 10px
+        );
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .panel-box {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #c2d7eb;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 3px 8px rgba(116, 150, 184, 0.14);
+    }
+
+    .panel-header-pill {
+      background: linear-gradient(180deg, #ffffff 0%, #e7f1fb 100%);
+      border: 1.5px solid #9ab8d6;
+      border-radius: 999px;
+      padding: 6px 14px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5b7999;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 4px rgba(124, 156, 189, 0.18);
+    }
+
+    .panel-header-glossy {
+      background: linear-gradient(180deg, #e8f3fc 0%, #b5d3ee 50%, #9ec2e4 52%, #d5e8f8 100%);
+      border: 1.5px solid #8eb0d1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 2px #4e7194;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(102, 138, 173, 0.25);
+    }
+
+    .profile-body {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .avatar-frame {
+      width: 106px;
+      height: 118px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      border: 2px solid #b5cde3;
+      background: linear-gradient(145deg, #eef6fd, #d5e6f7);
+      box-shadow: inset 0 0 10px #ffffff, 0 2px 5px rgba(114, 148, 181, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      color: #6d8fb3;
+      font-size: 28px;
+    }
+
+    .avatar-frame span {
+      font-size: 10px;
+      font-family: 'Orbitron', sans-serif;
+      margin-top: 4px;
+      color: #7c9cbd;
+    }
+
+    .profile-info {
+      font-size: 12px;
+      line-height: 1.48;
+      color: #546b82;
+    }
+
+    .profile-info p {
+      margin-bottom: 3px;
+    }
+
+    .profile-info strong {
+      color: #466380;
+    }
+
+    .last-login {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed #c4d8ec;
+      font-size: 11px;
+      color: #7491ad;
+    }
+
+    .status-bar {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #c3d8ec;
+      border-radius: 6px;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .online-text {
+      color: #67a832;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .say-hi {
+      color: #6e8fb0;
+      text-decoration: underline;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .about-bubble {
+      background: #ffffff;
+      border: 1px solid #c5daf0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #556c82;
+      box-shadow: inset 0 2px 6px rgba(154, 185, 217, 0.2);
+      min-height: 158px;
+      display: flex;
+      align-items: center;
+    }
+
+    .diagonal-divider {
+      height: 12px;
+      margin: 14px 0;
+      border-top: 1px solid #c6dbf0;
+      border-bottom: 1px solid #c6dbf0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 6px,
+        #bfd6ed 6px,
+        #bfd6ed 8px
+      );
+    }
+
+    .interests-list {
+      list-style: none;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #526980;
+      background: #ffffff;
+      border: 1px solid #c8dcf0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .interests-list li::before {
+      content: "✦ ";
+      color: #7ea3c9;
+    }
+
+    .track-note {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #c4d9ed;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #5c7996;
+      text-align: center;
+    }
+
+    .motto-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .motto-tile {
+      background: linear-gradient(180deg, #dcebfa 0%, #a5c6e6 100%);
+      border: 1px solid #98b8d9;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      color: #ffffff;
+      text-shadow: 0 1px 2px #4c6f94;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 1px #ffffff;
+    }
+
+    .motto-tile small {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .motto-full-box {
+      background: #ffffff;
+      border: 1px solid #c5daf0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #546e87;
+      margin-bottom: 10px;
+    }
+
+    .cute-flavor-box {
+      background: linear-gradient(180deg, #ffffff 0%, #eef5fc 100%);
+      border: 1.5px solid #a7c2de;
+      border-radius: 999px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #5e7c9c;
+      box-shadow: 0 2px 5px rgba(124, 156, 189, 0.18);
+    }
+
+    .cute-flavor-box strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11.5px;
+      color: #507194;
+    }
+
+    .footer-bar {
+      margin-top: 12px;
+      background: linear-gradient(90deg, #98b8da 0%, #b5cee8 100%);
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    .links-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .links-label::after {
+      content: "";
+      display: inline-block;
+      width: 90px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mail-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #84a6c9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 2px 4px rgba(67, 97, 130, 0.25);
+    }
+
+    .deco-bars {
+      display: flex;
+      gap: 4px;
+      margin-left: 6px;
+    }
+
+    .deco-bars span {
+      width: 6px;
+      height: 30px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    @media (max-width: 620px) {
+      .nav-row,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .tech-decor {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Положи bar-bar-bar.mp3 в ту же папку /var/www/html/ рядом с index.html -->
+  <audio id="bg-audio" src="bar-bar-bar.mp3" preload="metadata"></audio>
+
+  <div class="wrapper">
+    <header class="hero-banner">
+      <div class="site-title">Ramina’s Headache</div>
+      <div class="banner-sub">nginx personal node // sca-25b.local</div>
+    </header>
+
+    <nav class="nav-row">
+      <a href="#profile" class="aqua-btn">Home</a>
+      <a href="#about" class="aqua-btn">About</a>
+      <div class="player-box">
+        <div class="player-song" id="player-label">playing: Bar Bar Bar</div>
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn" id="btn-back" title="-5s">◄</button>
+          <button type="button" class="ctrl-btn" id="btn-toggle" title="Play / Pause">▶ ❚❚</button>
+          <button type="button" class="ctrl-btn" id="btn-stop" title="Stop">■</button>
+          <button type="button" class="ctrl-btn" id="btn-fwd" title="+5s">►</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="tech-bar">
+      <div class="tech-decor">
+        <div class="tech-pill-graphic"></div>
+      </div>
+      <div class="page-title-wrap">
+        <div class="bars">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span>My personal card ✧</span>
+      </div>
+    </div>
+
+    <main class="inner-frame">
+      <div class="grid-2" id="profile">
+        <section class="panel-box">
+          <div class="panel-header-pill">Ramina’s Profile!</div>
+          <div class="profile-body">
+            <div class="avatar-frame">
+              ૮ ˶ᵔ ᵕ ᵔ˶ ა
+              <span>SCA-25B</span>
+            </div>
+            <div class="profile-info">
+              <p><strong>Name:</strong> Ramina Zununova</p>
+              <p><strong>Status:</strong> IT Student at Ala-Too College</p>
+              <p><strong>Age:</strong> 26.08.2008</p>
+              <p><strong>Group:</strong> SCA-25B</p>
+              <div class="last-login">
+                last login:<br>
+                06/12/2026
+              </div>
+            </div>
+          </div>
+          <div class="status-bar">
+            <span class="online-text">● Ramina is online!</span>
+            <a href="#footer" class="say-hi">say hi?</a>
+          </div>
+        </section>
+
+        <section class="panel-box" id="about">
+          <div class="panel-header-glossy">About Me</div>
+          <div class="about-bubble">
+            A programmer by direction, an artist and a clown by mood. I write code, create ideas, and occasionally have a meltdown trying to figure out why nothing works. 😭
+          </div>
+        </section>
+      </div>
+
+      <div class="diagonal-divider"></div>
+
+      <div class="grid-2">
+        <section class="panel-box">
+          <div class="panel-header-glossy" style="background: linear-gradient(180deg, #f2f4f7 0%, #c6ced9 50%, #b3bdca 52%, #dfe5ed 100%); border-color: #9aa5b4;">
+            Interests &amp; Skills 🎧
+          </div>
+          <ul class="interests-list">
+            <li>Web Development &amp; Programming</li>
+            <li>UI/UX and Graphic Design</li>
+            <li>Artificial Intelligence</li>
+            <li>Drawing &amp; procrastination</li>
+            <li>Learning Languages</li>
+          </ul>
+          <div class="track-note">
+            Now spinning in top player: <strong>Bar Bar Bar</strong> — Crayon Pop
+          </div>
+        </section>
+
+        <section class="panel-box">
+          <div class="panel-header-pill">Personal Motto</div>
+          <div class="motto-showcase">
+            <div class="motto-tile">404<small>error</small></div>
+            <div class="motto-tile">0%<small>motivation</small></div>
+            <div class="motto-tile">99%<small>creativity</small></div>
+          </div>
+          <div class="motto-full-box">
+            “404: Motivation Not Found. Creativity Still Loading…”
+          </div>
+          <div class="cute-flavor-box">
+            <strong>Bar Bar Bar</strong>
+            Crayon Pop ✦ jumping mood ✦
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-bar" id="footer">
+      <div class="links-label">... links</div>
+      <div class="footer-icons">
+        <a href="#" class="mail-btn" title="Contact">✉</a>
+        <a href="#" class="mail-btn" title="Projects">✉</a>
+        <a href="#" class="mail-btn" title="Guestbook">✉</a>
+        <div class="deco-bars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const label = document.getElementById('player-label');
+    const toggleBtn = document.getElementById('btn-toggle');
+    const stopBtn = document.getElementById('btn-stop');
+    const backBtn = document.getElementById('btn-back');
+    const fwdBtn = document.getElementById('btn-fwd');
+
+    function syncUI() {
+      const playing = !audio.paused;
+      label.textContent = playing ? 'playing: Bar Bar Bar ♪' : 'playing: Bar Bar Bar';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+      syncUI();
+    });
+
+    stopBtn.addEventListener('click', () => {
+      audio.pause();
+      audio.currentTime = 0;
+      syncUI();
+    });
+
+    backBtn.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    });
+
+    fwdBtn.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    });
+
+    audio.addEventListener('play', syncUI);
+    audio.addEventListener('pause', syncUI);
+    audio.addEventListener('ended', syncUI);
+  </script>
+</body>
+</html>
